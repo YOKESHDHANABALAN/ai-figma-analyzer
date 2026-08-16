@@ -300,3 +300,4 @@ This project is intentionally simple and focused on accurate analysis without fa
 ![alt text](image-1.png)
 ![alt text](image-2.png)
 ![alt text](image-3.png)
+<img width="1658" height="865" alt="image" src="https://github.com/user-attachments/assets/e6546a9d-d2d5-4693-944b-2e51f047b791" />
