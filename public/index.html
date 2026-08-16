@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Figma Analyzer</title>
+    <style>
+      :root {
+        --bg: #0f172a;
+        --panel: #111827;
+        --text: #e5e7eb;
+        --muted: #a1a1aa;
+        --accent: #7c3aed;
+        --accent-2: #2563eb;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: linear-gradient(135deg, #020817, #111827);
+        color: var(--text);
+      }
+      .container { max-width: 1150px; margin: 0 auto; padding: 32px 20px 48px; }
+      .header { margin-bottom: 20px; }
+      .header-row {
+        display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 10px;
+      }
+      .badge {
+        display: inline-block; padding: 8px 12px; border-radius: 999px; background: rgba(124, 58, 237, 0.2);
+        color: #ddd6fe; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase;
+      }
+      .developer-tag {
+        display: inline-flex; align-items: center; justify-content: center; padding: 8px 14px; border-radius: 999px;
+        background: rgba(37, 99, 235, 0.18); color: #dbeafe; font-size: 12px; letter-spacing: 0.08em; font-weight: 700;
+      }
+      .footer-brand {
+        display: flex; justify-content: flex-end; align-items: center; gap: 10px; margin-top: 24px;
+      }
+      .brand-caption {
+        color: var(--muted); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase;
+      }
+      .brand-mark {
+        width: 42px; height: 42px; border-radius: 50%; border: 2px solid rgba(124, 58, 237, 0.8);
+        background: rgba(124, 58, 237, 0.16); color: #f5f3ff; display: flex; align-items: center; justify-content: center;
+        font-size: 20px; font-weight: 700; box-shadow: 0 0 18px rgba(124, 58, 237, 0.28);
+      }
+      .grid { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 24px; }
+      .card {
+        background: rgba(17, 24, 39, 0.9); border: 1px solid rgba(148, 163, 184, 0.2); border-radius: 18px;
+        padding: 22px; box-shadow: 0 8px 20px rgba(0,0,0,0.18);
+      }
+      form { display: grid; gap: 14px; }
+      label { display: grid; gap: 8px; font-size: 14px; color: var(--muted); }
+      input, textarea {
+        width: 100%; padding: 12px 14px; border: 1px solid rgba(148, 163, 184, 0.25); border-radius: 10px;
+        background: rgba(15, 23, 42, 0.6); color: var(--text);
+      }
+      button {
+        border: none; border-radius: 10px; background: linear-gradient(135deg, var(--accent), var(--accent-2));
+        color: white; padding: 12px 16px; font-weight: 700; cursor: pointer;
+      }
+      .result { display: grid; gap: 18px; }
+      .small { color: var(--muted); font-size: 13px; }
+      ul, ol { margin: 0; padding-left: 18px; line-height: 1.7; }
+      .source-row { display: flex; gap: 10px; flex-wrap: wrap; }
+      .pill { border: 1px solid rgba(148,163,184,0.25); border-radius: 999px; padding: 6px 10px; background: rgba(15,23,42,0.7); font-size: 12px; }
+      @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="header">
+        <div class="header-row">
+          <div class="badge">AI Figma Analyzer</div>
+          <div class="developer-tag">YOKESH D</div>
+        </div>
+        <h1>LLM-based design review for uploaded PDFs</h1>
+      </div>
+
+      <div class="grid">
+        <div class="card">
+          <form id="analysisForm" enctype="multipart/form-data">
+            <label>
+              Project Name
+              <input type="text" name="projectName" placeholder="Project name" required />
+            </label>
+
+            <label>
+              Upload design file (PDF only)
+              <input type="file" name="designFile" accept=".pdf" required />
+            </label>
+
+            <label>
+              Screens (auto-detected)
+              <input type="number" name="screens" min="1" readonly placeholder="Will be filled when a PDF is provided" style="background: rgba(31,41,55,0.9); color: #d1d5db; cursor: not-allowed;" />
+            </label>
+
+            <label>
+              Pages (auto-detected)
+              <input type="number" name="pages" min="1" readonly placeholder="Will be filled when a PDF is provided" style="background: rgba(31,41,55,0.9); color: #d1d5db; cursor: not-allowed;" />
+            </label>
+
+            <label>
+              Tech preference (backend)
+              <input type="text" name="backendPreference" value="MERN stack (Node.js + Express + MongoDB)" />
+            </label>
+
+            <label>
+              Frontend preference
+              <input type="text" name="frontendPreference" value="React.js" />
+            </label>
+
+            <label>
+              Database preference
+              <input type="text" name="databasePreference" value="MongoDB" />
+            </label>
+
+            <label>
+              Deployment preference
+              <input type="text" name="deploymentPreference" value="AWS" />
+            </label>
+
+            <label>
+              Design description / notes
+              <textarea name="description" rows="6" required>Analytics dashboard with login, filters, charts, tables, settings, and report export.</textarea>
+            </label>
+
+            <button type="submit">Analyze Design</button>
+          </form>
+        </div>
+
+        <div class="card result" id="resultPanel">
+          <div>
+            <div class="small">Summary</div>
+            <h3>Analyze a PDF to estimate effort, API scope, UI breakdown, and implementation strategy.</h3>
+          </div>
+          <div>
+            <div class="small">Status</div>
+            <p>Upload a PDF to generate a real estimate.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-brand" aria-label="Powered by YOKESH D">
+        <span class="brand-caption">Powered by</span>
+        <div class="brand-mark">Y</div>
+      </div>
+    </div>
+
+    <script>
+      const form = document.getElementById('analysisForm');
+      const resultPanel = document.getElementById('resultPanel');
+
+      form.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        const formData = new FormData(form);
+        resultPanel.innerHTML = '<div class="small">Analyzing...</div>';
+
+        try {
+          const response = await fetch('/api/analyze', {
+            method: 'POST',
+            body: formData
+          });
+
+          const json = await response.json();
+          const data = json.data || {};
+
+          form.elements.screens.value = data.screens ?? '';
+          form.elements.pages.value = data.pages ?? '';
+
+          if (data.screens === null || data.pages === null) {
+            resultPanel.innerHTML = `
+              <div>
+                <div class="small">Summary</div>
+                <h3>${data.summary || 'Upload a PDF to generate a real estimate.'}</h3>
+              </div>
+              <div>
+                <div class="small">Status</div>
+                <p>Upload a PDF to generate a real estimate.</p>
+              </div>
+            `;
+            return;
+          }
+
+          resultPanel.innerHTML = `
+            <div>
+              <div class="small">Summary</div>
+              <h3>${data.summary || 'No summary available'}</h3>
+            </div>
+            <div class="source-row">
+              <span class="pill">Source: ${data.source?.type || 'manual'}</span>
+              <span class="pill">${data.source?.fileName || data.source?.figmaUrl || 'design input'}</span>
+            </div>
+            <div>
+              <div class="small">Effort</div>
+              <p>${data.effort || 'N/A'}</p>
+            </div>
+            <div>
+              <div class="small">API estimate</div>
+              <p>${data.apis?.count || data.apiCount || 0} APIs</p>
+              <ul>${(data.apis?.types || []).map(item => `<li>${item}</li>`).join('')}</ul>
+            </div>
+            <div>
+              <div class="small">UI components</div>
+              <ul>${(data.uiComponents || []).map(item => `<li>${item}</li>`).join('')}</ul>
+            </div>
+            <div>
+              <div class="small">Implementation plan</div>
+              <ol>${(data.implementationPlan || []).map(item => `<li>${item}</li>`).join('')}</ol>
+            </div>
+          `;
+        } catch (error) {
+          resultPanel.innerHTML = `<div class="small">Error</div><p>${error.message}</p>`;
+        }
+      });
+    </script>
+  </body>
+</html>
